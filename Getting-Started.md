@@ -1,4 +1,4 @@
-# # Overview
+# Overview
 Welcome to the HNS-ESB API. This is a brief overview of how to use this API.
 
 ## Basic Information about the API
