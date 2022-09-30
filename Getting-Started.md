@@ -11,13 +11,16 @@ An example of this message format can be found here:
 [https://github.com/bcgov/bcmoh-iam-integration-guide/wiki/FHIR-message-specification-to-wrap-HL7v2-messages](https://github.com/bcgov/bcmoh-iam-integration-guide/wiki/FHIR-message-specification-to-wrap-HL7v2-messages)
 (Note: this is not an actual full working HL7v2 message)
 In this example the V2 message is:
-MSH|^~\&|A|A|A|SEND_FACILITY|20200214212005||ACK|1f2d5243-1a9a-4a83-9fb9-ce52315ff963|T|0.0
-MSA|AA|20180101000000
+
+`MSH|^~\&|A|A|A|SEND_FACILITY|20200214212005||ACK|1f2d5243-1a9a-4a83-9fb9-ce52315ff963|T|0.0`
+`MSA|AA|20180101000000`
 
 The base64 encoded V2 message is:
-TVNIfF5+XCZ8QXxBfEF8U0VORF9GQUNJTElUWXwyMDIwMDIxNDIxMjAwNXx8QUNLfDFmMmQ1MjQzLTFhOWEtNGE4My05ZmI5LWNlNTIzMTVmZjk2M3xUfDAuMA1NU0F8QUF8MjAxODAxMDEwMDAwMDA=
+
+`TVNIfF5+XCZ8QXxBfEF8U0VORF9GQUNJTElUWXwyMDIwMDIxNDIxMjAwNXx8QUNLfDFmMmQ1MjQzLTFhOWEtNGE4My05ZmI5LWNlNTIzMTVmZjk2M3xUfDAuMA1NU0F8QUF8MjAxODAxMDEwMDAwMDA=`
 
 The full JSON message body is:
+
 `{`
             `"resourceType": "DocumentReference",`
             `"status" : "current",`
@@ -29,7 +32,7 @@ The full JSON message body is:
             `}]`
 `}`
 
-Java Example
+**Java Example**
 The following example shows how you might do this in Java 11 but the general process can be following in any programming language. 
 Base64 Encode the Hl7v2 message
 In this case `v2Message` is the initial hl7v2 message
