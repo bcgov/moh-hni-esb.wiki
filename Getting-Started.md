@@ -49,7 +49,8 @@ In this case `v2Message` is the initial hl7v2 message
 
 Add the Base64 encoded String to an JSON message body
 	
-public static JSONObject createJsonObj(String hl7message) {
+               
+               public static JSONObject createJsonObj(String hl7message) {
 
 		net.minidev.json.JSONObject v2JsonObj = new JSONObject();
 
