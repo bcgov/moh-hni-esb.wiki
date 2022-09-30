@@ -21,17 +21,21 @@ The base64 encoded V2 message is:
 
 The full JSON message body is:
 
-`{`
-            `"resourceType": "DocumentReference",`
-            `"status" : "current",`
-            `"content": [{`
-                        `"attachment": {`
-                           `"contentType": "x-application/hl7-v2+er7",`
-                           `"data": "TVNIfF5+XCZ8QXxBfEF8U0VORF9GQUNJTElUWXwyMDIwMDIxNDIxMjAwNXx8QUNLfDFmMmQ1MjQzLTFhOWEtNGE4My05ZmI5LWNlNTIzMTVmZjk2M3xUfDAuMA1NU0F8QUF8MjAxODAxMDEwMDAwMDA="`
-                        `}`
-            `}]`
-`}`
+         "resourceType": "DocumentReference",
+   
+         "status" : "current",
+   
+         "content": [{
+   
+                     "attachment": {
+   
+                        "contentType": "x-application/hl7-v2+er7",
+   
+                        "data": "TVNIfF5+XCZ8QXxBfEF8U0VORF9GQUNJTElUWXwyMDIwMDIxNDIxMjAwNXx8QUNLfDFmMmQ1MjQzLTFhOWEtNGE4My05ZmI5LWNlNTIzMTVmZjk2M3xUfDAuMA1NU0F8QUF8MjAxODAxMDEwMDAwMDA="
+   
+                     }
 
+            }]
 **Java Example**
 The following example shows how you might do this in Java 11 but the general process can be following in any programming language. 
 Base64 Encode the Hl7v2 message
