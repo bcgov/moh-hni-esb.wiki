@@ -91,17 +91,17 @@ With your approved credentials (i.e. client-id and secret), you can generate an 
 
 #### Curl Example:
 
-curl -S -k -X POST \
+`   curl -S -k -X POST \`
 
-  -H "Content-Type: application/x-www-form-urlencoded" \
+  `-H "Content-Type: application/x-www-form-urlencoded" \`
 
-  -d "grant_type=client_credentials" \
+  `-d "grant_type=client_credentials" \`
 
-  -d "client_id=<your client id here>" \
+  `-d "client_id=<your client id here>" \`
 
-  -d "client_secret=<your client secret here>" \
+  `-d "client_secret=<your client secret here>" \`
 
-  https://common-logon-test.hlth.gov.bc.ca/auth/realms/moh_applications/protocol/openid-connect/token
+  `https://common-logon-test.hlth.gov.bc.ca/auth/realms/moh_applications/protocol/openid-connect/token`
 
 #### Postman Example
 **Requesting access token:**
@@ -109,13 +109,21 @@ curl -S -k -X POST \
 Update the fields in your REST client as
 
 **Access Token URL**: Depending on approved request you need to use one of the following URL for requesting access token:
+
 > Sandbox: https://common-logon-test.hlth.gov.bc.ca/auth/realms/moh_applications/protocol/openid-connect/token 
+
 > Production: https://common-logon.gov.bc.ca/auth/realms/moh_applications/protocol/openid-connect/token 
+
 **Client ID:** Your client id generated in API access registration step.
+
 **Client Secret:** Your client secret generated in API access registration step.
+
 **Scope:** system/*.write
+
 After all the required fields are set, you can request new access token.
+
 **Setting token in header:**
+
 Make sure Authorization data to header is enabled and header prefix has a value as ‘Bearer’
  
 
@@ -130,72 +138,115 @@ Similar to the request message, the response message is Base64 encoded and place
 
 Java Example for unwrapping and decoding the HL7v2 Message
 Line of codes to unwrap and decode:
+
 `FHIRJsonMessage encodedExtractedMessage = FHIRJsonUtil.parseJson2FHIRMsg(fhirMessageJSON);`
+
 `String extractedMessage = StringUtil.decodeBase64(encodedExtractedMessage.getV2MessageData());`
 
 Supporting methods:
+
 `import net.minidev.json.JSONArray;`
+
 `import net.minidev.json.JSONObject;`
+
 `public static FHIRJsonMessage parseJson2FHIRMsg(final JSONObject jsonObj) {`
+
 	`FHIRJsonMessage fhirJsonMsg = new FHIRJsonMessage();`
+
 	`for (Entry<String, Object> hs : jsonObj.entrySet()) {`
+
 		`String key = hs.getKey();`
 		`Object value = hs.getValue();`
 		`if (value instanceof String) {`
-			`boolean parseJsonString = parseJsonString(fhirJsonMsg, hs);							if (!parseJsonString) {`
+
+			`boolean parseJsonString = parseJsonString(fhirJsonMsg, hs);							
+                                 `if (!parseJsonString) {`
 					`return fhirJsonMsg;`
-				`}`
-		`} else if (key.equals(“content”) && value instanceof JSONArray) {`
-			`boolean parseJsonArray = parseJsonArray(fhirJsonMsg, value);						if (!parseJsonArray) {`
-				`return fhirJsonMsg;`
-			`}`
-		`} else`
-			`return fhirJsonMsg;`
-		`}`
-		`return fhirJsonMsg;`
-	`}`
-
+                		`} else if (key.equals(“content”) && value instanceof JSONArray) {`
+			                 `boolean parseJsonArray = parseJsonArray(fhirJsonMsg, value);						
+                                         `if (!parseJsonArray) {`
+                  				`return fhirJsonMsg;`
+		                  	`}`
+                 		`} else`
+		                 	`return fhirJsonMsg;`
+                             	`}`
+                        		`return fhirJsonMsg;`
+                             	`}
 `/**`
  `* @param fhirJsonMsg`
  `* @param value`
  `*/`
+
 `private static boolean parseJsonArray(FHIRJsonMessage fhirJsonMsg, Object value) {`
+
 	`JSONObject contentJson = (JSONObject) ((JSONArray) value).get(0);`
+
 	`JSONObject attachmentJson = (JSONObject) contentJson.get(“attachment”);`
+
 	`for (Entry<String, Object> attach : attachmentJson.entrySet()) {`
+
 		`String attachKey = attach.getKey();`
+
 		`Object attachValue = attach.getValue();`
+
 		`if (attachKey.equals(“contentType”)) {`
+
 			`fhirJsonMsg.setContentType(attachValue.toString());`
+
 		`} else if (attachKey.equals(“data”)) {`
+
 			`fhirJsonMsg.setV2MessageData(attachValue.toString());`
+
 		`} else {`
+
 			`logger.error("This is not an valid FHIR message!");`
+
 			`return false;`
+
 		`}`
+
 	`}`
+
 	`return true;`
+
 `}`
 
 `/**`
- `* @param fhirJsonMsg`
- `* @param key`
- `* @param value`
- `*/`
-`private static boolean parseJsonString(FHIRJsonMessage fhirJsonMsg, Entry<String, Object> hs) {`
-	`String key = hs.getKey();`
-	`Object value = hs.getValue();`
-	`boolean isParsed = true;`
-	`if (key.equals(“resourceType”)) {`
-		`fhirJsonMsg.setResourceType(value.toString());`
-	`} else if (key.equals(“status”)) {`
-		`fhirJsonMsg.setStatus(value.toString());`
-	`} else {`
-		`logger.error("This is not an valid FHIR message!");`
-		`isParsed = false;`
-	`}`
-	`return isParsed;`
-`}`
 
+ `* @param fhirJsonMsg`
+
+ `* @param key`
+
+ `* @param value`
+
+ `*/`
+
+`private static boolean parseJsonString(FHIRJsonMessage fhirJsonMsg, Entry<String, Object> hs) {`
+
+	`String key = hs.getKey();`
+
+	`Object value = hs.getValue();`
+
+	`boolean isParsed = true;`
+
+	`if (key.equals(“resourceType”)) {`
+
+		`fhirJsonMsg.setResourceType(value.toString());`
+
+	`} else if (key.equals(“status”)) {`
+
+		`fhirJsonMsg.setStatus(value.toString());`
+
+	`} else {`
+
+		`logger.error("This is not an valid FHIR message!");`
+
+		`isParsed = false;`
+
+	`}`
+
+	`return isParsed;`
+
+`}`
 
 
