@@ -40,27 +40,44 @@ The full JSON message body is:
 The following example shows how you might do this in Java 11 but the general process can be following in any programming language. 
 Base64 Encode the Hl7v2 message
 In this case `v2Message` is the initial hl7v2 message
-`public String convertToBase64String(String v2Message) {`
-		`return new String(java.util.Base64.getEncoder().encode(v2Message.getBytes()));`
-	`}`
+
+        public String convertToBase64String(String v2Message) {
+
+		return new String(java.util.Base64.getEncoder().encode(v2Message.getBytes()));
+
+	}
 
 Add the Base64 encoded String to an JSON message body
 	
-`public static JSONObject createJsonObj(String hl7message) {`
-		`net.minidev.json.JSONObject v2JsonObj = new JSONObject();`
-		`// init a JSON object`
-		`net.minidev.json.JSONArray contentArray = new JSONArray();`
-		`net.minidev.json.JSONObject contentObj = new JSONObject();`
-		`net.minidev.json.JSONObject attachmentObj = new JSONObject();`
-		`attachmentObj.put(“contentType”, "x-application/hl7-v2+er7");`
-		`attachmentObj.put(“data”, hl7message);`
-		`contentObj.put(“attachment”, attachmentObj);`
-		`contentArray.add(contentObj);`
-		`v2JsonObj.put(“resourceType”, "DocumentReference");`
-		`v2JsonObj.put(“status”, "current");`
-		`v2JsonObj.put(“content”, contentArray);`
-		`return v2JsonObj;`
-	`}	}`
+public static JSONObject createJsonObj(String hl7message) {
+
+		net.minidev.json.JSONObject v2JsonObj = new JSONObject();
+
+		// init a JSON object
+
+		net.minidev.json.JSONArray contentArray = new JSONArray();
+
+		net.minidev.json.JSONObject contentObj = new JSONObject();
+
+		net.minidev.json.JSONObject attachmentObj = new JSONObject();
+
+		attachmentObj.put(“contentType”, "x-application/hl7-v2+er7");
+
+		attachmentObj.put(“data”, hl7message);
+
+		contentObj.put(“attachment”, attachmentObj);
+
+		contentArray.add(contentObj);
+
+		v2JsonObj.put(“resourceType”, "DocumentReference");
+
+		v2JsonObj.put(“status”, "current");
+
+		v2JsonObj.put(“content”, contentArray);
+
+		return v2JsonObj;
+
+	}	
 
 ### API access registration:
 To access the HNS-ESB API, you will need to request access on the BC Government API gateway. Steps for requesting access can be found here: 
