@@ -50,7 +50,7 @@ In this case `v2Message` is the initial hl7v2 message
 Add the Base64 encoded String to an JSON message body
 	
                
-               public static JSONObject createJsonObj(String hl7message) {
+          public static JSONObject createJsonObj(String hl7message) {
 
 		net.minidev.json.JSONObject v2JsonObj = new JSONObject();
 
@@ -90,12 +90,18 @@ Once access is requested and approved you will receive an email notification fro
 With your approved credentials (i.e. client-id and secret), you can generate an access token. This token should be part of the HTTP “Authorization” request header.
 
 #### Curl Example:
-`curl -S -k -X POST \`
-  `-H "Content-Type: application/x-www-form-urlencoded" \`
-  `-d "grant_type=client_credentials" \`
-  `-d "client_id=<your client id here>" \`
-  `-d "client_secret=<your client secret here>" \`
-  `https://common-logon-test.hlth.gov.bc.ca/auth/realms/moh_applications/protocol/openid-connect/token`
+
+curl -S -k -X POST \
+
+  -H "Content-Type: application/x-www-form-urlencoded" \
+
+  -d "grant_type=client_credentials" \
+
+  -d "client_id=<your client id here>" \
+
+  -d "client_secret=<your client secret here>" \
+
+  https://common-logon-test.hlth.gov.bc.ca/auth/realms/moh_applications/protocol/openid-connect/token
 
 #### Postman Example
 **Requesting access token:**
