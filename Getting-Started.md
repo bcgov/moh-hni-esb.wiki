@@ -105,7 +105,7 @@ With your approved credentials (i.e. client-id and secret), you can generate an 
 
 #### Postman Example
 **Requesting access token:**
-# ADD THE IMAGE HERE
+# ADD THE PIC 1 HERE
 Update the fields in your REST client as
 
 **Access Token URL**: Depending on approved request you need to use one of the following URL for requesting access token:
@@ -125,7 +125,7 @@ After all the required fields are set, you can request new access token.
 **Setting token in header:**
 
 Make sure Authorization data to header is enabled and header prefix has a value as ‘Bearer’
-# ADD THE IMAGE HERE
+# ADD THE PIC 2 HERE
 
 ### Send v2 message to HNS-ESB:
 There are 2 instances available for HNS-ESB: Sandbox and Production. 
