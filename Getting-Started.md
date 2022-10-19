@@ -84,7 +84,7 @@ Add the Base64 encoded String to an JSON message body
 To access the HNS-ESB API, you will need to request access on the BC Government API gateway. Steps for requesting access can be found here: 
 https://github.com/bcgov/moh-hnclient-v2/wiki/HNS-Client-User-Journey#hns-esb-api-access-request-steps
 The HNS-ESB Sandbox environment should be used for testing prior to moving to production.
-If user is going to send messages to RTrans then an additional step is required from Registries team. User need to request registries team to add newly generated client id in RTrans configuration.If user is going to send messages to RTrans then an additional step is required from Registries team. User need to request registries team to add newly generated client id in RTrans configuration.
+If user is going to send messages to RTrans then an additional step is required from Registries team. User need to request registries team to add newly generated client id in RTrans configuration.
 ### API access approved:
 Once access is requested and approved you will receive an email notification from the API Service Portal.  At this point you can use the Client ID and Secret provided during registration to retrieve an authentication token (see next section). 
 ### OAuth2.0 Authorization:
