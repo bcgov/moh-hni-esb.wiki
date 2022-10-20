@@ -1,5 +1,5 @@
 ## Brief Description
-HNS-ESB provides mechanism for accessing the Ministry of Health's HL7v2 messaging services. The application is abstracted by Kong API gateway for additional layer of security and access management. This page contains information on API gateway configuration for HNSESB application. It is created mainly for operations team to manage API Gateway configurations of this project.
+HNS-ESB provides mechanism for accessing the Ministry of Health's HL7v2 messaging services. The application is abstracted by Kong API gateway for additional layer of security and access management. This page contains detail information on API gateway configuration for HNSESB application. 
 
 ![](https://github.com/bcgov/moh-hni-esb/blob/main/wiki/images/hnsesb-apigateway.drawio.png)
 
@@ -50,5 +50,5 @@ We have 2 routes defined for HNSESB API:
 
 
 
-
+## Additional links
 
