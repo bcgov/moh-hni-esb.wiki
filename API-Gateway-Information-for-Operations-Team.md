@@ -5,8 +5,9 @@ HNS-ESB provides mechanism for accessing the Ministry of Health's HL7v2 messagin
 
 ## Routes
 We have 2 routes defined for HNSESB API:
-* Version: A get route to determine HNSESB application version
-* HL7V2: A post route to submit HL7V2 messages. Use this link to get more information.
+* **Version**: A get route to determine HNSESB application version
+* **HL7V2**: A post route to submit HL7V2 messages. Use this link to get more information.
+
 
 ## Access information:
 Depending upon your role in HNSESB operations team, user may have access to following items:
