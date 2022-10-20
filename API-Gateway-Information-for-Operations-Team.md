@@ -26,8 +26,8 @@ Home page for API provider after login:
 
 ## Routes
 We have 2 routes defined for HNSESB API:
-* **Version**: A get route to determine HNSESB application version
-* **HL7V2**: A post route to submit HL7V2 messages. Use this link to get more information.
+* **Version**: A get route to determine HNSESB application version. Route URL from test instance: https://hnsesb-dev-api-gov-bc-ca.test.api.gov.bc.ca/version
+* **HL7V2**: A post route to submit HL7V2 messages. Route URL from test instance: https://hnsesb-dev-api-gov-bc-ca.test.api.gov.bc.ca/hl7v2.
 
 
 
