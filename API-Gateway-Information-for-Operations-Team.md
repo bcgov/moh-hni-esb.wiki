@@ -38,7 +38,7 @@ We have 2 routes defined for HNSESB API:
 
 **Gateway Services**: List of services from the API Owner perspective. It also provides link for Kibana dashboard for full metrics.
 
-**Products**: Each environment is classified as different product. We have 4 products: dev, test, sandbox and production.
+**Products**: Each environment is classified as a different product. HNSESB API has 4 products: dev, test, sandbox and production across 2 environments.
 
 **Consumers**: API provider can check the list of approved or pending API consumers via Consumer section. 
 
@@ -46,6 +46,7 @@ We have 2 routes defined for HNSESB API:
 
 **Authorization profile**: This section contains information of authorization profile for client management. HNSESB API is using key cloak for client management. So authorization profile must contain an account with privilege to create / update clients in respective keycloak. Admins can log in HNSESB namespace to find more information on current authorization account.
 
+## Kong Plugins used for HNSESB API
 
 
 
