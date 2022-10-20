@@ -7,11 +7,17 @@ HNS-ESB provides mechanism for accessing the Ministry of Health's HL7v2 messagin
 
 1.**HNSESB API Provider access**: HNSESB operation team member will require IDIR to get access to HNSESB namespaces in test (https://api-gov-bc-ca.test.api.gov.bc.ca/) and production environment(https://api.gov.bc.ca/). For requesting access, please reach out to <Add Killian's name>? 
 After access is granted, user can login as API provider. Depending upon your role in HNSESB operations team, user can perform following operations:
+
      * View or update the API configuration like plugin update, add or remove API, rate limiting.
+
      * View API usage metrics.
+
      * Approve or reject consumer requests.
+
      * Grant / revoke access of other users.
+
      * View or update the service accounts.
+
 Home page for API provider after login:
 ![](https://github.com/bcgov/moh-hni-esb/blob/main/wiki/images/Namsepace-homepage.PNG)
 
