@@ -1,7 +1,7 @@
 ## Brief Description
 HNS-ESB provides mechanism for accessing the Ministry of Health's HL7v2 messaging services. The application is abstracted by Kong API gateway for additional layer of security and access management. This page contains information on API gateway configuration for HNSESB application. It is created mainly for operations team to manage API Gateway configurations of this project.
 
-![](https://github.com/bcgov/moh-hni-esb/blob/main/wiki/images/Namsepace-homepage.PNG)
+![](https://github.com/bcgov/moh-hni-esb/blob/main/wiki/images/hnsesb-apigateway.drawio.png)
 
 ## Access information:
 HNSESB operation team member will require IDIR to get access to HNSESB namespaces in test (https://api-gov-bc-ca.test.api.gov.bc.ca/) and production environment(https://api.gov.bc.ca/). For requesting access, please reach out to <Add Killian's name>? After access is granted, user can login as API provider. Depending upon your role in HNSESB operations team, user may have access to following items:
