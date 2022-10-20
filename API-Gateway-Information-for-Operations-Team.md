@@ -1,16 +1,11 @@
 ## Brief Description
 HNS-ESB provides mechanism for accessing the Ministry of Health's HL7v2 messaging services. The application is abstracted by Kong API gateway for additional layer of security and access management. This page contains information on API gateway configuration for HNSESB application. It is created mainly for operations team to manage API Gateway configurations of this project.
 
-<Diagram of API gateway with HNSESB>
-
-## Routes
-We have 2 routes defined for HNSESB API:
-* **Version**: A get route to determine HNSESB application version
-* **HL7V2**: A post route to submit HL7V2 messages. Use this link to get more information.
-
+![](https://github.com/bcgov/moh-hni-esb/blob/main/wiki/images/Namsepace-homepage.PNG)
 
 ## Access information:
-Depending upon your role in HNSESB operations team, user may have access to following items:
+HNSESB operation team member will require IDIR to get access to HNSESB namespaces in test (https://api-gov-bc-ca.test.api.gov.bc.ca/) and production environment(https://api.gov.bc.ca/). For requesting access, please reach out to <Add Killian's name>? After access is granted, user can login as API provider. Depending upon your role in HNSESB operations team, user may have access to following items:
+![](https://github.com/bcgov/moh-hni-esb/blob/main/wiki/images/Namsepace-homepage.PNG)
 1.Namesapce in HNSESB API Gateway: For web access of HNSESB API. With web access, users can
 * View or update the API configuration like plugin update, add or remove API, rate limiting.
 * View API usage metrics.
@@ -18,6 +13,14 @@ Depending upon your role in HNSESB operations team, user may have access to foll
 * Grant / revoke access of other users.
 * View or update the service accounts.
 2.SVN Access: Access for https://subversion.hlth.gov.bc.ca/svn/HNSecure/branches/HNIModernization/api-gateway-config to view or update API gateway configuration via CLI. For information on how to use GWA CLI, check out this link: https://api.gov.bc.ca/docs/platform-api-provider-user-journey.
+
+
+## Routes
+We have 2 routes defined for HNSESB API:
+* **Version**: A get route to determine HNSESB application version
+* **HL7V2**: A post route to submit HL7V2 messages. Use this link to get more information.
+
+
 
 ## HNSESB API Gateway components:
 **Namespace**: For publishing any API on API Gatweway, all teams require to create a namespace. HNSESB API's are registered under 'hnsesb-gold' namespace.
