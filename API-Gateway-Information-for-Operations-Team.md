@@ -33,7 +33,21 @@ We have 2 routes defined for HNSESB API:
 
 ## HNSESB API Gateway components:
 **Namespace**: For publishing any API on API Gatweway, all teams require to create a namespace. HNSESB API's are registered under 'hnsesb-gold' namespace.
+
 **Namespace access**: Namespace access can be granted or revoked via API gateway web interface. Admin with privilege of namespace access can grant/revoke access to other users.
-**Service account**: API Gateway uses GWA CLI for configuration via command line. All CLI operations can only be performed by service account. Admin with '' privilege can manage service account of their namespace
+
+**Gateway Services**: List of services from the API Owner perspective. It also provides link for Kibana dashboard for full metrics.
+
+**Products**: Each environment is classified as different product. We have 4 products: dev, test, sandbox and production.
+
+**Consumers**: API provider can check the list of approved or pending API consumers via Consumer section. 
+
+**Service account**: API Gateway uses GWA CLI for configuration via command line. All CLI operations can only be performed by service account. Admin with 'CredentialIssuer.Admin' privilege can manage service account of their namespace
+
 **Authorization profile**: This section contains information of authorization profile for client management. HNSESB API is using key cloak for client management. So authorization profile must contain an account with privilege to create / update clients in respective keycloak. Admins can log in HNSESB namespace to find more information on current authorization account.
+
+
+
+
+
 
