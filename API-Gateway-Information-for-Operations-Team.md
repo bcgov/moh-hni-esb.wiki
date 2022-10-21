@@ -63,7 +63,7 @@ HNSESB API is using JWT plugin of Kong API. Consumers need to use their client i
 
       `allowed_iss:`
 
-      `- <key cloak realm url>`
+      `- https://common-logon-dev.hlth.gov.bc.ca/auth/realms/v2_pos`
 
       `run_on_preflight: true`
 
@@ -77,7 +77,7 @@ HNSESB API is using JWT plugin of Kong API. Consumers need to use their client i
 
       `cookie_names: []`
 
-      `scope: <scope matching with authorization profile>`
+      `scope: [system/*.write]`
 
       `uri_param_names:`
 
@@ -85,7 +85,7 @@ HNSESB API is using JWT plugin of Kong API. Consumers need to use their client i
 
       `roles: null`
 
-      `well_known_template: <keycloak url>`
+      `well_known_template: https://common-logon-dev.hlth.gov.bc.ca/auth/realms/v2_pos/.well-known/openid-configuration`
 
       `anonymous: null`
 
