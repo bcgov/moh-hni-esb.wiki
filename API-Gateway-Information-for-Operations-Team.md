@@ -5,7 +5,7 @@ HNS-ESB provides mechanism for accessing the Ministry of Health's HL7v2 messagin
 
 ## Access information:
 
-1.**HNSESB API Provider access**: HNSESB operation team member will require IDIR to get access to HNSESB namespaces in test (https://api-gov-bc-ca.test.api.gov.bc.ca/) and production environment(https://api.gov.bc.ca/). For requesting access, please reach out to <Add Killian's name>? 
+**1. HNSESB API Provider access**: HNSESB operation team member will require IDIR to get access to HNSESB namespaces in test (https://api-gov-bc-ca.test.api.gov.bc.ca/) and production environment(https://api.gov.bc.ca/). For requesting access, please reach out to <Add Killian's name>? 
 After access is granted, user can login as API provider. Depending upon your role in HNSESB operations team, user can perform following operations:
 
      * View or update the API configuration like plugin update, add or remove API, rate limiting.
@@ -21,7 +21,7 @@ After access is granted, user can login as API provider. Depending upon your rol
 Home page for API provider after login:
 ![](https://github.com/bcgov/moh-hni-esb/blob/main/wiki/images/Namsepace-homepage.PNG)
 
-2.**SVN Access**: Access for https://subversion.hlth.gov.bc.ca/svn/HNSecure/branches/HNIModernization/api-gateway-config to view or update API gateway configuration via CLI. For information on how to use GWA CLI, check out this link: https://api.gov.bc.ca/docs/platform-api-provider-user-journey.
+**2. SVN Access**: Access for https://subversion.hlth.gov.bc.ca/svn/HNSecure/branches/HNIModernization/api-gateway-config to view or update API gateway configuration via CLI. For information on how to use GWA CLI, check out this link: https://api.gov.bc.ca/docs/platform-api-provider-user-journey.
 
 
 ## Routes
