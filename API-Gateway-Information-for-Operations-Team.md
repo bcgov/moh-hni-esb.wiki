@@ -47,46 +47,53 @@ We have 2 routes defined for HNSESB API:
 **Authorization profile**: This section contains information of authorization profile for client management. HNSESB API is using key cloak for client management. So authorization profile must contain an account with privilege to create / update clients in respective keycloak. Admins can log in HNSESB namespace to find more information on current authorization account.
 
 ## Kong Plugins used for HNSESB API
-HNSESB API is using JWT plugin of Kong API. Consumers need to use their client id and secret to generate a JWT token. Each of the HNSESB API rest call require that JWT token as part of header.
+HNSESB API is using JWT plugin of Kong API. Consumers need to use their client id and secret to generate a JWT token. Each of the HNSESB API rest call require that JWT token as part of header. Following is plugin config snippet from API gateway file in SVN:
 
-`  plugins:
-  - name: jwt-keycloak
-    tags: [ ns.hns-esb-dev ]
-    enabled: true
-    config:
-      client_roles: null
-      allowed_iss:
-      - https://common-logon-dev.hlth.gov.bc.ca/auth/realms/v2_pos
-      run_on_preflight: true
-      iss_key_grace_period: 10
-      maximum_expiration: 0
-      claims_to_verify:
-      - exp
-      cookie_names: []
-      scope: [system/*.write]
-      uri_param_names:
-      - jwt
-      roles: null
-      well_known_template: https://common-logon-dev.hlth.gov.bc.ca/auth/realms/v2_pos/.well-known/openid-configuration
-      anonymous: null
-      algorithm: RS256
-      realm_roles: null
-      # Config recommended by API Gateway team. 
-      # This will use the azp claim in the token to map to a Consumer ID in Kong.. which will then allow you to (1) see metrics about individual Consumer activity (what routes they call, # of calls, etc) over time, and (2) you can apply controls like IP restrictions or rate limiting
-      # Revision: With customer_match as true, Vendors can not use old client ids. API gateway throws error: "No consumer found for token"
-      consumer_match: true
-      consumer_match_claim_custom_id: false
-      consumer_match_ignore_not_found: true
-      consumer_match_claim: azp`
+`  plugins:`
+  `- name: jwt-keycloak`
+    `tags: [ ns.hns-esb-dev ]`
+    `enabled: true`
+    `config:`
+      `client_roles: null`
+      `allowed_iss:`
+      `- <key cloak realm url>`
+      `run_on_preflight: true`
+      `iss_key_grace_period: 10`
+      `maximum_expiration: 0`
+      `claims_to_verify:`
+      `- exp`
+      `cookie_names: []`
+      `scope: <scope matching with authorization profile>`
+      `uri_param_names:`
+      `- jwt`
+      `roles: null`
+      `well_known_template: <keycloak url>`
+      `anonymous: null`
+      `algorithm: RS256`
+      `realm_roles: null`
+      `# Config recommended by API Gateway team. `
+      `# This will use the azp claim in the token to map to a Consumer ID in Kong.. which will then allow you to (1) see metrics about individual Consumer activity (what routes they call, # of calls, etc) over time, and (2) you can apply controls like IP restrictions or rate limiting`
+      `# Revision: With customer_match as true, Vendors can not use old client ids. API gateway throws error: "No consumer found for token"`
+      `consumer_match: true`
+      `consumer_match_claim_custom_id: false`
+      `consumer_match_ignore_not_found: true`
+      `consumer_match_claim: azp`
+
+For full configuration of all routes of HNSESB API, please refer to configuration files stored in SVN.
 
 ## Additional links
-**APS (API Gateway Platform Service team) Documentation** 
+**HNSESB API Production and Sandbox environments** https://api.gov.bc.ca/ and https://api.gov.bc.ca/devportal/api-directory/3111?preview=false
 
-**How to invoke HNSESB API**
+**HNSESB API Test and Dev environments** https://api-gov-bc-ca.test.api.gov.bc.ca/. This environment does not have APIs published in API directory. Developers with namespace access can preview the API after login.
 
-**Kong API** 
+**APS (API Gateway Platform Service team) Documentation** https://api.gov.bc.ca/docs
 
-**Kong JWT** 
+**How to invoke HNSESB API** https://github.com/bcgov/moh-hni-esb/wiki/Getting-Started
 
+**Kong API** https://konghq.com/
+
+**Kong JWT** https://docs.konghq.com/hub/kong-inc/jwt/
+
+**SVN Location** https://subversion.hlth.gov.bc.ca/svn/HNSecure/branches/HNIModernization/api-gateway-config
 
 
