@@ -50,33 +50,59 @@ We have 2 routes defined for HNSESB API:
 HNSESB API is using JWT plugin of Kong API. Consumers need to use their client id and secret to generate a JWT token. Each of the HNSESB API rest call require that JWT token as part of header. Following is plugin config snippet from API gateway file in SVN:
 
 `  plugins:`
+
   `- name: jwt-keycloak`
+
     `tags: [ ns.hns-esb-dev ]`
+
     `enabled: true`
+
     `config:`
+
       `client_roles: null`
+
       `allowed_iss:`
+
       `- <key cloak realm url>`
+
       `run_on_preflight: true`
+
       `iss_key_grace_period: 10`
+
       `maximum_expiration: 0`
+
       `claims_to_verify:`
+
       `- exp`
+
       `cookie_names: []`
+
       `scope: <scope matching with authorization profile>`
+
       `uri_param_names:`
+
       `- jwt`
+
       `roles: null`
+
       `well_known_template: <keycloak url>`
+
       `anonymous: null`
+
       `algorithm: RS256`
+
       `realm_roles: null`
+
       `# Config recommended by API Gateway team. `
       `# This will use the azp claim in the token to map to a Consumer ID in Kong.. which will then allow you to (1) see metrics about individual Consumer activity (what routes they call, # of calls, etc) over time, and (2) you can apply controls like IP restrictions or rate limiting`
       `# Revision: With customer_match as true, Vendors can not use old client ids. API gateway throws error: "No consumer found for token"`
+
       `consumer_match: true`
+
       `consumer_match_claim_custom_id: false`
+
       `consumer_match_ignore_not_found: true`
+
       `consumer_match_claim: azp`
 
 For full configuration of all routes of HNSESB API, please refer to configuration files stored in SVN.
