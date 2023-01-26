@@ -11,7 +11,7 @@ or directly via URL: https://kibana-openshift-logging.apps.silver.devops.gov.bc.
 All users with access to HNSESB project in OpenShift get access to Kibana dashboard
 
 ## View HNSESB Logs 
-Users can check the logs via 'HNSESB Application logs' dashboard. 
+After logging in to Kibana platform, Users can check the logs via 'HNSESB Application logs' dashboard. 
 ![](https://github.com/bcgov/moh-hni-esb/blob/main/wiki/images/logging-dashboard-link.png)
 
 This dashboard contains 4 visualizations:
