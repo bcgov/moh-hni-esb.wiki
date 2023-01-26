@@ -27,7 +27,7 @@ Kibana filter provides additional capabilities to search for specific logs for i
 
 ![](https://github.com/bcgov/moh-hni-esb/blob/main/wiki/images/dashboard-filter.png)
 
-## Additional information:
+## Additional information
 Kibana platform persists logs of last 14 days only. For any older logs, users can connect with respective pod terminal and view the log files from logs folder.
 
 
