@@ -7,8 +7,8 @@ HNSESB application outputs the application logs to log files. But accessing thes
 ## Access Kibana dashboard
 Users can access Kibana dashboard using same credentials as OpenShift platform either via OpenShift web console 
 <Add image of opening via console>
-or directly via URL: 
-All users with access to HNSESB project in OpenShift get access to 
+or directly via URL: https://kibana-openshift-logging.apps.silver.devops.gov.bc.ca/app
+All users with access to HNSESB project in OpenShift get access to Kibana dashboard
 
 ## View HNSESB Logs 
 Users can check the logs via 'HNSESB Application logs' dashboard. This dashboard contains 4 visualizations:
