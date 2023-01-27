@@ -1,5 +1,5 @@
 # Brief Description
-HNSESB application outputs the application logs to log files. But accessing these logs files via OpenShift is a cumbersome process. So in addition to log files, we have pushed the output of these logs to console as well. Users with right access can check the console output in Kibana. This page provides information on
+The HNSESB application outputs the application logs to log files. But accessing these logs files via OpenShift is a cumbersome process. So in addition to log files, we have pushed the output of these logs to console as well. Users with the right access can check the console output in Kibana. This page provides information on
 * How to access Kibana dashboard
 * How to view the application logs
 * How to search for specific logs
