@@ -11,7 +11,9 @@ or directly via URL: https://kibana-openshift-logging.apps.silver.devops.gov.bc.
 All users with access to HNSESB project in OpenShift get access to Kibana dashboard
 
 ## View HNSESB Logs 
-After logging in to Kibana platform, Users can check the logs via 'HNSESB Application logs' dashboard. 
+After logging in to Kibana platform, Users can import the logging dashboard via:
+Management --> Saved Objects --> Import --> Select file:  moh-hni-esb\openshift\kibana-resources\HNSESB-logging-dashboard.json
+After import is successful, users can check the logs via 'HNSESB Application logs' dashboard. By default the timeline in Kibana dashboard is 15 minutes. You can change the value via 'Time range' at top right corner of the page.
 ![](https://github.com/bcgov/moh-hni-esb/blob/main/wiki/images/logging-dashboard-link.png)
 
 This dashboard contains 4 visualizations:
