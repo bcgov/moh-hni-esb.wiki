@@ -11,7 +11,7 @@ or directly via URL: https://kibana-openshift-logging.apps.silver.devops.gov.bc.
 All users with access to HNSESB project in OpenShift get access to Kibana dashboard
 
 ## View HNSESB Logs 
-After logging in to Kibana platform, Users can import the logging dashboard via:
+After logging in to Kibana platform, Users can import the dashboard via:
 
 _Management --> Saved Objects --> Import --> Select file:  moh-hni-esb\openshift\kibana-resources\HNSESB-logging-dashboard.json_
 
