@@ -15,7 +15,7 @@ After logging in to Kibana platform, Users can import the logging dashboard via:
 
 _Management --> Saved Objects --> Import --> Select file:  moh-hni-esb\openshift\kibana-resources\HNSESB-logging-dashboard.json_
 
-After import is successful, users can check the logs via 'HNSESB Application logs' dashboard. By default the timeline in Kibana dashboard is 15 minutes. You can change the value via 'Time range' at top right corner of the page.
+After import is successful, users can check the logs via 'HNSESB Application logs' dashboard. 
 ![](https://github.com/bcgov/moh-hni-esb/blob/main/wiki/images/logging-dashboard-link.png)
 
 This dashboard contains 4 visualizations:
@@ -23,6 +23,8 @@ This dashboard contains 4 visualizations:
 * **metric-all-messages**: This visualization provides the sum of messages in selected timeframe.
 * **metric-messages-per-pod**: This visualization provides break up of messages for each pod in selected timeframe. Users can click on a value to see messages from that pod.
 * **pie-message-count-per-type**: This visualization provides a pie chart for type of messages (info, debug, warning, error). Users can click on any section of chart to see just those messages.
+
+By default the timeline in Kibana dashboard is 15 minutes. You can change the value via 'Time range' at top right corner of the page.
 
 ![](https://github.com/bcgov/moh-hni-esb/blob/main/wiki/images/dashboard-detail-1.png)
 
