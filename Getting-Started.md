@@ -107,7 +107,7 @@ With your approved credentials (i.e. client-id and secret), you can generate an 
 
 #### Postman Example
 **Requesting access token:**
-![Postman request 1](https://github.com/bcgov/moh-hni-esb/blob/main/openshift/pic1.png)
+![Postman request 1](https://github.com/bcgov/moh-hni-esb/blob/main/wiki/images/hnsesb-version-call-1.png)
 Update the fields in your REST client as
 
 **Access Token URL**: Depending on approved request you need to use one of the following URL for requesting access token:
@@ -127,7 +127,7 @@ After all the required fields are set, you can request new access token.
 **Setting token in header:**
 
 Make sure Authorization data to header is enabled and header prefix has a value as ‘Bearer’
-![Postman request 1](https://github.com/bcgov/moh-hni-esb/blob/main/openshift/pic2.png)
+![Postman request 1](https://github.com/bcgov/moh-hni-esb/blob/main/wiki/images/hnsesb-version-call-2.png)
 
 ### Send v2 message to HNS-ESB:
 There are 2 instances available for HNS-ESB: Sandbox and Production. 
