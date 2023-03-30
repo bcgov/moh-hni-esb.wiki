@@ -2,7 +2,7 @@
 Welcome to the HNS-ESB API. This is a brief overview for developers on how to use this API.
 
 ## Basic Information about the API
-The HNS-ESB API is different from the old system in that it does not use the HNSecure private network. It uses modern OAuth2 standards for secure, stateless and scalable authentication and authorization. Each transaction requires a valid OAuth2 JSON Web Token, or JWT.
+The HNS-ESB API is different from the old system in a way that it does not use the HNSecure private network. It uses modern OAuth2 standards for secure, stateless and scalable authentication and authorization. Each transaction requires a valid OAuth2 JSON Web Token, or JWT.
 ## How to Get Started
 ### Prepare request message:
 The HNS-ESB API will process an HL7v2 message (same as the old HNClient/HNSecure message type) that is base64 encoded and wrapped in an HL7 FHIR JSON message body. 
